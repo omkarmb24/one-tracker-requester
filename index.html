@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesignDesk – Requester Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / SIGN UP -->
+<section id="auth">
+  <form id="authForm" class="auth-card" novalidate>
+    <div class="brand"><svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2f5bea"/><path d="M10 8h6a8 8 0 010 16h-6z" fill="none" stroke="#fff" stroke-width="3"/></svg><b>DesignDesk</b></div>
+    <h1 id="authTitle">Log in</h1>
+    <label>Email<input id="email" type="email" autocomplete="email" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="authErr" class="err" role="alert"></p>
+    <button class="btn primary" id="authBtn">Log in</button>
+    <p class="switch"><span id="authSwitchText">New here?</span> <a href="#" id="authSwitch">Create an account</a></p>
+  </form>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand"><svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2f5bea"/><path d="M10 8h6a8 8 0 010 16h-6z" fill="none" stroke="#fff" stroke-width="3"/></svg><b>DesignDesk</b></div>
+    <nav>
+      <button data-view="home" class="active">Home</button>
+      <button data-view="designers">Designers</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <h2 id="pageTitle">Home</h2>
+      <div class="tools">
+        <div class="pop-wrap">
+          <button id="bell" class="icon-btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg>
+            <span id="badge" class="badge" hidden>0</span>
+          </button>
+          <div id="notePanel" class="panel" hidden></div>
+        </div>
+        <div class="pop-wrap">
+          <button id="profileBtn" class="icon-btn" aria-label="Profile"><span id="meAv" class="av"></span></button>
+          <div id="profileMenu" class="panel" hidden>
+            <p><b>Requester</b><br><span id="meEmail"></span></p>
+            <button class="btn" id="logout">Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <div class="stats">
+        <div><span id="sTotal">0</span><small>Tasks requested</small></div>
+        <div><span id="sDone" class="ok">0</span><small>Completed</small></div>
+        <div><span id="sPend" class="warn">0</span><small>Pending</small></div>
+        <div class="actions">
+          <button class="btn primary" id="newReq">New request</button>
+          <button class="btn" id="report">Download PDF report</button>
+        </div>
+      </div>
+
+      <h3>Your designers</h3>
+      <div id="homeDesigners" class="strip"></div>
+
+      <h3>Your tasks</h3>
+      <div id="taskList" class="table-wrap"></div>
+    </section>
+
+    <!-- DESIGNERS -->
+    <section id="view-designers" class="view" hidden>
+      <p class="muted">Select a designer to start a chat.</p>
+      <div id="designerGrid" class="grid"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="view-chat" class="view" hidden>
+      <div class="chat">
+        <div class="chat-head"><button class="btn small" id="backBtn">Back</button><span id="chatWho"></span></div>
+        <div id="msgs" class="msgs"></div>
+        <form id="chatForm" class="chat-form">
+          <label class="btn small attach" title="Share a document or image">Attach<input id="chatFile" type="file" hidden></label>
+          <input id="chatText" placeholder="Type a message" autocomplete="off">
+          <button class="btn primary small">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- NEW REQUEST POPUP -->
+<div id="modal" class="modal" hidden>
+  <form id="reqForm" class="modal-card" novalidate>
+    <div class="modal-head"><h3>New request</h3><button type="button" class="icon-btn" id="closeModal" aria-label="Close">✕</button></div>
+    <label>Project name<input id="fProject"></label>
+    <label>Task name<input id="fTask"></label>
+    <label>Description<textarea id="fDesc" rows="4"></textarea></label>
+    <label>Designer
+      <div class="sel"><span id="fAv"></span><select id="fDesigner"></select></div>
+    </label>
+    <label>Attachments<input id="fFiles" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"></label>
+    <p id="reqErr" class="err" role="alert"></p>
+    <div class="modal-foot"><button type="button" class="btn" id="cancelReq">Cancel</button><button class="btn primary">Raise request</button></div>
+  </form>
+</div>
+
+<div id="reportArea"></div>
+<script src="script.js"></script>
+</body>
+</html>
