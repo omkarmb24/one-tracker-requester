@@ -1,114 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DesignDesk – Requester Dashboard</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requester | DesignDesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
-<!-- LOGIN / SIGN UP -->
-<section id="auth">
-  <form id="authForm" class="auth-card" novalidate>
-    <div class="brand"><svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2f5bea"/><path d="M10 8h6a8 8 0 010 16h-6z" fill="none" stroke="#fff" stroke-width="3"/></svg><b>DesignDesk</b></div>
-    <h1 id="authTitle">Log in</h1>
-    <label>Email<input id="email" type="email" autocomplete="email" required></label>
-    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
-    <p id="authErr" class="err" role="alert"></p>
-    <button class="btn primary" id="authBtn">Log in</button>
-    <p class="switch"><span id="authSwitchText">New here?</span> <a href="#" id="authSwitch">Create an account</a></p>
-  </form>
-</section>
-
-<!-- APP -->
-<div id="app" hidden>
-  <aside class="sidebar">
-    <div class="brand"><svg class="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2f5bea"/><path d="M10 8h6a8 8 0 010 16h-6z" fill="none" stroke="#fff" stroke-width="3"/></svg><b>DesignDesk</b></div>
-    <nav>
-      <button data-view="home" class="active">Home</button>
-      <button data-view="designers">Designers</button>
-    </nav>
-  </aside>
-
-  <main>
-    <header class="topbar">
-      <h2 id="pageTitle">Home</h2>
-      <div class="tools">
-        <div class="pop-wrap">
-          <button id="bell" class="icon-btn" aria-label="Notifications">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg>
-            <span id="badge" class="badge" hidden>0</span>
-          </button>
-          <div id="notePanel" class="panel" hidden></div>
-        </div>
-        <div class="pop-wrap">
-          <button id="profileBtn" class="icon-btn" aria-label="Profile"><span id="meAv" class="av"></span></button>
-          <div id="profileMenu" class="panel" hidden>
-            <p><b>Requester</b><br><span id="meEmail"></span></p>
-            <button class="btn" id="logout">Log out</button>
+  <main id="app">
+    <!-- Authentication -->
+    <section id="authView" class="auth-layout">
+      <aside class="auth-brand">
+        <a class="brand" href="#" aria-label="DesignDesk home"><span class="brand-mark">∞</span><span>Requester</span></a>
+        <div class="brand-copy">
+          <p class="eyebrow">DESIGNDESK FOR TEAMS</p>
+          <h1>Raise tasks. Track progress. Ship faster.</h1>
+          <p>One place to request designs and work with your designers.</p>
+          <div class="mini-task">
+            <div class="avatar avatar-small">ER</div>
+            <div><strong>Landing page hero banner</strong><small>Elena Rostova · Due 12 Dec 2026</small></div>
+            <span class="mini-status">In review</span>
           </div>
         </div>
-      </div>
-    </header>
+        <div class="brand-orbs"><i></i><i></i><i></i></div>
+        <div class="brand-dots">● ● ●</div>
+      </aside>
 
-    <!-- HOME -->
-    <section id="view-home" class="view">
-      <div class="stats">
-        <div><span id="sTotal">0</span><small>Tasks requested</small></div>
-        <div><span id="sDone" class="ok">0</span><small>Completed</small></div>
-        <div><span id="sPend" class="warn">0</span><small>Pending</small></div>
-        <div class="actions">
-          <button class="btn primary" id="newReq">New request</button>
-          <button class="btn" id="report">Download PDF report</button>
+      <div class="auth-content">
+        <form id="loginForm" class="auth-card">
+          <div class="mobile-brand brand"><span class="brand-mark">∞</span><span>Requester</span></div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Welcome back</h2>
+          <p class="muted">Log in to manage your design requests.</p>
+          <label>Email address<input id="loginEmail" type="email" placeholder="you@company.com" required value="sam.rivera@studio.com"></label>
+          <label>Password<div class="password-wrap"><input id="loginPassword" type="password" placeholder="Enter your password" required value="design123"><button type="button" class="show-password" data-toggle-password="loginPassword">Show</button></div></label>
+          <div class="form-row"><label class="check-label"><input type="checkbox" checked> Remember me</label><a href="#" id="forgotLink">Forgot password?</a></div>
+          <p id="loginError" class="error-message" aria-live="polite"></p>
+          <button class="btn btn-primary btn-full" type="submit">Log in</button>
+          <div class="or-divider"><span>or</span></div>
+          <button class="btn btn-google btn-full" type="button" id="googleLogin">◎ &nbsp; Continue with Google</button>
+          <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+        </form>
+
+        <form id="signupForm" class="auth-card hidden">
+          <div class="mobile-brand brand"><span class="brand-mark">∞</span><span>Requester</span></div>
+          <p class="eyebrow">STEP 1 OF 2</p>
+          <h2>Create your account</h2>
+          <p class="muted">Start raising design requests in minutes.</p>
+          <div class="two-fields">
+            <label>First name<input id="firstName" placeholder="Sam" required></label>
+            <label>Last name<input id="lastName" placeholder="Rivera" required></label>
+          </div>
+          <label>Work email<input id="signupEmail" type="email" placeholder="you@company.com" required></label>
+          <div class="two-fields">
+            <label>Job title<input placeholder="Marketing Lead"></label>
+            <label>Department<select><option>Select...</option><option>Marketing</option><option>Product</option><option>Sales</option><option>Operations</option></select></label>
+          </div>
+          <label>Password<div class="password-wrap"><input id="signupPassword" type="password" placeholder="Create a password" minlength="8" required><button type="button" class="show-password" data-toggle-password="signupPassword">Show</button></div></label>
+          <small class="field-hint">Use at least 8 characters.</small>
+          <label class="check-label terms"><input type="checkbox" required> I agree to the Terms of Service and Privacy Policy.</label>
+          <p id="signupError" class="error-message" aria-live="polite"></p>
+          <button class="btn btn-primary btn-full" type="submit">Create account</button>
+          <button class="btn btn-google btn-full" type="button" id="googleSignup">◎ &nbsp; Sign up with Google</button>
+          <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Log in</a></p>
+        </form>
+
+        <div id="successCard" class="auth-card success-card hidden">
+          <div class="success-icon">✓</div><h2>Account created!</h2>
+          <p class="muted">Your requester account is ready. Continue to your dashboard.</p>
+          <button class="btn btn-primary btn-full" id="continueDashboard">Go to dashboard</button>
         </div>
       </div>
-
-      <h3>Your designers</h3>
-      <div id="homeDesigners" class="strip"></div>
-
-      <h3>Your tasks</h3>
-      <div id="taskList" class="table-wrap"></div>
     </section>
 
-    <!-- DESIGNERS -->
-    <section id="view-designers" class="view" hidden>
-      <p class="muted">Select a designer to start a chat.</p>
-      <div id="designerGrid" class="grid"></div>
-    </section>
+    <!-- Main requester app -->
+    <section id="dashboardView" class="dashboard-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <a class="side-brand" href="#" data-page="overview"><span class="brand-mark">∞</span><span>Requester</span></a>
+        <p class="side-caption">WORKSPACE</p>
+        <nav class="side-nav">
+          <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+          <button class="nav-link" data-page="designers"><span>♧</span> Designers</button>
+          <button class="nav-link" data-page="chat"><span>▤</span> Chat <i class="nav-count">2</i></button>
+          <button class="nav-link" data-page="profile"><span>◉</span> My profile</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><strong>Need a hand?</strong><p>Our team is here to help you.</p><a href="mailto:support@example.com">Contact support ↗</a></div>
+          <button class="user-mini" data-page="profile"><span class="avatar">SR</span><span><strong id="sideUserName">Sam Rivera</strong><small>Requester</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
 
-    <!-- CHAT -->
-    <section id="view-chat" class="view" hidden>
-      <div class="chat">
-        <div class="chat-head"><button class="btn small" id="backBtn">Back</button><span id="chatWho"></span></div>
-        <div id="msgs" class="msgs"></div>
-        <form id="chatForm" class="chat-form">
-          <label class="btn small attach" title="Share a document or image">Attach<input id="chatFile" type="file" hidden></label>
-          <input id="chatText" placeholder="Type a message" autocomplete="off">
-          <button class="btn primary small">Send</button>
-        </form>
+      <div class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+          <div class="top-actions"><button class="icon-btn" title="Notifications" id="notifications">♧<i class="notification-dot"></i></button><button class="profile-top" data-page="profile"><span class="avatar">SR</span><span id="topUserName">Sam Rivera</span>⌄</button></div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-section" id="page-overview">
+            <div class="page-heading">
+              <div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="greeting">Good morning, Sam 👋</h1><p class="muted">Here's what's happening with your design requests.</p></div>
+              <button class="btn btn-primary" id="openTask">＋ Create new task</button>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon orange">▦</span></div><strong id="totalStat">24</strong><small><span class="positive">↑ 12%</span> vs. last month</small></article>
+              <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon purple">◷</span></div><strong id="progressStat">8</strong><small>Currently being worked on</small></article>
+              <article class="stat-card"><div class="stat-top"><span>Pending review</span><span class="stat-icon yellow">◉</span></div><strong id="reviewStat">4</strong><small>Waiting for your feedback</small></article>
+              <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedStat">12</strong><small><span class="positive">↑ 8%</span> completed this month</small></article>
+            </div>
+            <div class="content-grid">
+              <article class="panel task-panel">
+                <div class="panel-heading"><div><h3>My tasks</h3><p class="muted">Keep track of your design requests.</p></div><div class="table-tools"><input id="taskSearch" class="search-input" placeholder="⌕  Search tasks"><select id="statusFilter" class="filter-select"><option value="All">All status</option><option>In progress</option><option>In review</option><option>Pending</option><option>Completed</option></select></div></div>
+                <div class="table-scroll"><table><thead><tr><th>Task name</th><th>Assigned designer</th><th>Progress</th><th>Status</th><th>Due date</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+                <div class="table-footer"><span id="taskCount">Showing 4 tasks</span><span>Updated just now</span></div>
+              </article>
+              <article class="panel designer-panel"><div class="panel-heading"><div><h3>Top designers</h3><p class="muted">People working on your requests.</p></div><button class="text-btn" data-page="designers">View all →</button></div><div id="topDesigners" class="top-designers"></div></article>
+            </div>
+          </section>
+
+          <section class="page-section hidden" id="page-designers">
+            <div class="page-heading"><div><p class="eyebrow">YOUR CREATIVE TEAM</p><h1>Product designers</h1><p class="muted">Meet the people bringing your ideas to life.</p></div><input id="designerSearch" class="search-input" placeholder="⌕  Search designers"></div>
+            <div id="designerGrid" class="designer-grid"></div>
+          </section>
+
+          <section class="page-section hidden" id="page-chat">
+            <div class="page-heading"><div><p class="eyebrow">MESSAGES</p><h1>Chat</h1><p class="muted">Discuss your requests with the design team.</p></div></div>
+            <div class="chat-layout panel">
+              <aside class="chat-list"><div class="chat-list-head"><h3>Messages</h3><input id="chatSearch" class="search-input" placeholder="⌕ Search chats"></div><div id="chatContacts"></div></aside>
+              <section class="chat-window"><div class="chat-header" id="chatHeader"></div><div class="messages" id="messages"></div><form id="messageForm" class="message-compose"><input id="messageInput" placeholder="Write a message..." autocomplete="off"><button class="send-btn" aria-label="Send message">➤</button></form></section>
+            </div>
+          </section>
+
+          <section class="page-section hidden" id="page-profile">
+            <div class="page-heading"><div><p class="eyebrow">ACCOUNT SETTINGS</p><h1>My profile</h1><p class="muted">Manage your personal information and preferences.</p></div><button class="btn btn-primary" id="saveProfile">Save changes</button></div>
+            <div class="profile-layout">
+              <article class="panel profile-summary"><div class="profile-avatar-wrap"><div class="avatar avatar-large" id="profileAvatar">SR</div><label class="upload-photo">＋<input id="photoUpload" type="file" accept="image/*" hidden></label></div><h3 id="profileDisplayName">Sam Rivera</h3><p class="muted">Requester</p><div class="profile-metrics"><div><strong>24</strong><small>Total tasks</small></div><div><strong>12</strong><small>Completed</small></div><div><strong>8</strong><small>In progress</small></div></div><button class="btn btn-outline btn-full" id="changePhoto">Update profile photo</button></article>
+              <article class="panel profile-form"><h3>Personal information</h3><p class="muted">Update your details below.</p><div class="two-fields"><label>First name<input id="profileFirst" value="Sam"></label><label>Last name<input id="profileLast" value="Rivera"></label></div><label>Email address<input id="profileEmail" type="email" value="sam.rivera@studio.com"></label><label>Job title<input id="profileTitle" value="Marketing Lead"></label><label>Department<select id="profileDepartment"><option>Marketing</option><option>Product</option><option>Sales</option><option>Operations</option></select></label><label>About<textarea id="profileAbout" rows="3" placeholder="Tell your team a little about yourself..."></textarea></label><div class="preferences"><h3>Preferences</h3><label class="toggle-row">Email notifications <input type="checkbox" checked></label><label class="toggle-row">Task update notifications <input type="checkbox" checked></label></div></article>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
   </main>
-</div>
 
-<!-- NEW REQUEST POPUP -->
-<div id="modal" class="modal" hidden>
-  <form id="reqForm" class="modal-card" novalidate>
-    <div class="modal-head"><h3>New request</h3><button type="button" class="icon-btn" id="closeModal" aria-label="Close">✕</button></div>
-    <label>Project name<input id="fProject"></label>
-    <label>Task name<input id="fTask"></label>
-    <label>Description<textarea id="fDesc" rows="4"></textarea></label>
-    <label>Designer
-      <div class="sel"><span id="fAv"></span><select id="fDesigner"></select></div>
-    </label>
-    <label>Attachments<input id="fFiles" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"></label>
-    <p id="reqErr" class="err" role="alert"></p>
-    <div class="modal-foot"><button type="button" class="btn" id="cancelReq">Cancel</button><button class="btn primary">Raise request</button></div>
-  </form>
-</div>
-
-<div id="reportArea"></div>
-<script src="script.js"></script>
+  <!-- Create task drawer -->
+  <div class="modal-backdrop hidden" id="taskModal">
+    <form class="task-drawer" id="taskForm">
+      <div class="drawer-heading"><div><p class="eyebrow">NEW REQUEST</p><h2>Create new task</h2><p class="muted">Share the details so your designer can get started.</p></div><button type="button" class="close-btn" id="closeTask">×</button></div>
+      <label>Project / task name<input id="newTaskName" required placeholder="e.g. Landing page hero banner"></label>
+      <label>Task requirements<textarea id="newTaskDescription" rows="5" required placeholder="Describe what you need, goals, references and any important details..."></textarea></label>
+      <label>Select designer<select id="newTaskDesigner" required><option value="">Choose a designer...</option><option>Elena Rostova</option><option>Marcus Vance</option><option>Priya Nair</option><option>Lucas Lindgren</option><option>Chloe Tan</option></select></label>
+      <div class="two-fields"><label>Priority<select id="newTaskPriority"><option>Medium</option><option>Low</option><option>High</option></select></label><label>Task type<select id="newTaskType"><option>UI Design</option><option>Branding</option><option>Web Design</option><option>Illustration</option></select></label></div>
+      <label>Due date<input id="newTaskDue" type="date" required></label>
+      <label class="upload-box">＋ &nbsp; Attach reference files<input id="taskFiles" type="file" multiple></label>
+      <div id="fileNames" class="field-hint"></div>
+      <div class="drawer-actions"><button type="button" class="btn btn-outline" id="cancelTask">Cancel</button><button class="btn btn-primary" type="submit">Send to designer →</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./script.js" defer></script>
 </body>
 </html>
